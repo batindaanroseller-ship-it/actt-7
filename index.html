@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Live Clock</title>
+
+<style>
+body {
+  text-align: center;
+  font-family: Arial, sans-serif;
+  margin-top: 100px;
+  background-color: #0d0d0d;
+  color: white;
+}
+
+h2 {
+  color: #ff1a1a;
+  margin-bottom: 20px;
+}
+
+#clock {
+  font-size: 40px;
+  font-weight: bold;
+  color: #ff4d4d;
+  background-color: #1a1a1a;
+  padding: 20px;
+  display: inline-block;
+  border: 2px solid #ff1a1a;
+  border-radius: 10px;
+  box-shadow: 0 0 15px #ff1a1a;
+  margin-top: 20px;
+}
+
+button {
+  background-color: #ff1a1a;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+button:hover {
+  background-color: black;
+  border: 1px solid #ff1a1a;
+}
+</style>
+
+</head>
+<body>
+
+<h2>Live Date & Time</h2>
+
+<button onclick="startClock()">Start Clock</button>
+
+<div id="clock">Click the button to start</div>
+
+<script>
+let timer = null;
+
+function updateClock() {
+    const now = new Date();
+    document.getElementById("clock").innerHTML = now.toLocaleString();
+}
+
+function startClock() {
+    if (!timer) { // prevents multiple timers
+        updateClock();
+        timer = setInterval(updateClock, 1000);
+    }
+}
+</script>
+
+</body>
+</html>
